@@ -20,9 +20,15 @@ def sent_detector():
     # Check if the emotions is None, indicating an error or invalid input
     if emotions is None:
         return "Invalid input! Try again."
-    # Return a formatted string with the sentiment label and score
-    comment = "The given text has been identified as {} with a score of {}."
-    return comment.format(label.split('_')[1], score)
+    # Values for the detected emotions
+    anger = emotions['anger']
+    disgust = emotions['disgust']
+    fear = emotions['fear']
+    joy = emotions['joy']
+    sadness = emotions['sadness']
+    dominant_emotion = max(emotions, key=emotions.get)
+    comment = f"For the given statement, the system response is 'anger': {anger}, 'disgust': {disgust}, 'fear': {fear}, 'joy': {joy} and 'sadness': {sadness}  The dominant emotion is {dominant_emotion}."
+    return comment
 
 @app.route("/")
 def render_index_page():
