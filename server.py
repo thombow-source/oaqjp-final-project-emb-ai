@@ -16,17 +16,23 @@ def sent_detector():
     text_to_analyze = request.args.get('textToAnalyze')
     # Pass the text to the emotion_detector function and store the response
     emotions = emotion_detector(text_to_analyze)
-    
+   
     # Check if the emotions is None, indicating an error or invalid input
     if emotions is None:
         return "Invalid input! Try again."
+    
+    # Status 400
+    if all(value is None for value in emotions.values()):
+        return "Invalid text! Please try again!"
+
     # Values for the detected emotions
+    dominant_emotion = max(emotions, key=emotions.get)
     anger = emotions['anger']
     disgust = emotions['disgust']
     fear = emotions['fear']
     joy = emotions['joy']
     sadness = emotions['sadness']
-    dominant_emotion = max(emotions, key=emotions.get)
+    
     comment = f"For the given statement, the system response is 'anger': {anger}, 'disgust': {disgust}, 'fear': {fear}, 'joy': {joy} and 'sadness': {sadness}  The dominant emotion is {dominant_emotion}."
     return comment
 
