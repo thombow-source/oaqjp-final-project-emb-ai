@@ -19,10 +19,7 @@ def sent_detector():
     # Check if the emotions are None, indicating an error or invalid input
     if emotions is None:
         return "Invalid input! Try again."
-    if all(value is None for value in emotions.values()):
-        dominant_emotion = None
-    else:
-        dominant_emotion = max(emotions, key=emotions.get)
+    dominant_emotion = emotions['dominant_emotion']
     if dominant_emotion is None:
         return "Invalid text! Please try again!"
     # Values for the detected emotions
