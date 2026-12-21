@@ -16,5 +16,7 @@ def emotion_detector(text_to_analyze):
         # Parse the response from the API
         formatted_response = json.loads(response.text)
         emotions = formatted_response['emotionPredictions'][0]['emotion']
+    else
+        emotions = None
     return emotions
     
