@@ -11,4 +11,10 @@ def emotion_detector(text_to_analyze):
     # The POST request to the API with the payload and headers
     response = requests.post(url, json=myobj, headers=header)
 
-    return response.text
+    # If the response status code is 200, extract the response
+    if response.status_code == 200:
+        # Parse the response from the API
+        formatted_response = json.loads(response.text)
+        emotions = formatted_response['emotionPredictions'][0]['emotion']
+    return emotions
+    
